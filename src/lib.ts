@@ -13,7 +13,7 @@ export const GLYPHS: Record<string, string> = {
 export const col = (n: string) => COLS.find((c) => c.name === n)!;
 export const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 export const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-export const SITE = { name: 'The Chattel Studio', tagline: 'Architecture and spatial design, rooted in the Caribbean.', email: '', phone: '', instagram: 'https://www.instagram.com/the.chattel/',
+export const SITE = { name: 'The Chattel Studio', tagline: 'Architecture and spatial design, rooted in the Caribbean.', email: 'thechattelstudiobb@gmail.com', phone: '', instagram: 'https://www.instagram.com/the.chattel/',
   // Formspree form endpoints (https://formspree.io). Paste each form's URL here, e.g. 'https://formspree.io/f/abcdwxyz'.
   forms: { enquiry: '', submission: '' },
 };
