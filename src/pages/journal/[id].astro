@@ -43,7 +43,7 @@ lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(at + 1)
 // Bold names and places: hover or tap for a photo and short summary (from Wikipedia); click to search Google.
 {
   const place = essay.getAttribute('data-place') || '';
-  const skip = (el: Element) => el.closest('a, h1, h2, h3, h4, figcaption') || (el.parentElement?.tagName === 'LI' && el === el.parentElement.firstElementChild) || /:\s*$/.test(el.textContent || '');
+  const skip = (el: Element) => el.closest('a, h1, h2, h3, h4, figcaption') || (el.parentElement?.tagName === 'LI' && el === el.parentElement.firstElementChild) || /:\s*$/.test(el.textContent || '') || (el.parentElement?.tagName === 'P' && (el.parentElement.textContent || '').trim() === (el.textContent || '').trim());
   const terms = [...essay.querySelectorAll('strong, b')].filter((el) => !skip(el) && (el.textContent || '').trim().length > 2);
   const card = document.createElement('div'); card.className = 'peek'; card.setAttribute('role', 'tooltip'); card.hidden = true; document.body.append(card);
   const cache = new Map<string, any>();
@@ -78,7 +78,7 @@ lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(at + 1)
   card.addEventListener('mouseenter', () => clearTimeout(hideT)); card.addEventListener('mouseleave', hide);
   const touch = matchMedia('(hover: none)').matches;
   terms.forEach((el) => {
-    const term = (el.textContent || '').trim().replace(/[,.;]+$/, '');
+    const term = (el.textContent || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim().replace(/[,.;]+$/, '');
     const a = document.createElement('a'); a.className = 'term'; a.dataset.term = term;
     a.href = `https://www.google.com/search?q=${encodeURIComponent(place ? `${term} ${place}` : term)}`; a.target = '_blank'; a.rel = 'noopener';
     el.replaceWith(a); a.append(el);
