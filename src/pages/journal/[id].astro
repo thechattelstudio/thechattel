@@ -11,7 +11,7 @@ const { Content } = await render(entry);
 ---
 <Base title={entry.data.title} description={entry.data.description}>
 <div class="readbar" aria-hidden="true"><i></i></div>
-<section><div class="wrap"><article class="prose essay" data-place={entry.data.place ?? ''}>
+<section><div class="wrap"><article class="prose essay" data-place={entry.data.place ?? ''} data-previews={entry.data.previews}>
   <p class="meta"><a href={u("/journal/")}>Journal</a> · {entry.data.series} · {fmt(entry.data.date)}</p>
   <h1>{entry.data.title}</h1>
   <p style="font-size:20px">{entry.data.description}</p>
@@ -86,8 +86,11 @@ lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(at + 1)
 // Bold names and places: hover or tap for a photo and short summary (from Wikipedia); click to search Google.
 {
   const place = essay.getAttribute('data-place') || '';
+  const mode = essay.getAttribute('data-previews') || 'bold';
   const skip = (el: Element) => el.closest('a, h1, h2, h3, h4, figcaption') || (el.parentElement?.tagName === 'LI' && el === el.parentElement.firstElementChild) || /:\s*$/.test(el.textContent || '') || (el.parentElement?.tagName === 'P' && (el.parentElement.textContent || '').trim() === (el.textContent || '').trim());
-  const terms = [...essay.querySelectorAll('strong, b')].filter((el) => !skip(el) && (el.textContent || '').trim().length > 2);
+  const terms = mode === 'bold' ? [...essay.querySelectorAll('strong, b')].filter((el) => !skip(el) && (el.textContent || '').trim().length > 2) : [];
+  // 'links' mode: the article's own links get a preview of the page they point to
+  const links = mode === 'links' ? [...essay.querySelectorAll<HTMLAnchorElement>('a[href^="http"]')].filter((a) => !a.closest('figcaption, .note, .readbar') && (a.textContent || '').trim()) : [];
   const card = document.createElement('div'); card.className = 'peek'; card.setAttribute('role', 'tooltip'); card.hidden = true; document.body.append(card);
   const cache = new Map<string, any>();
   const norm = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\(.*?\)/g, '').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !['the', 'and', 'for', 'del', 'las', 'los'].includes(w));
@@ -104,6 +107,16 @@ lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(at + 1)
     } catch {}
     cache.set(term, out); return out;
   };
+  const lookLink = async (url: string) => {
+    if (cache.has(url)) return cache.get(url);
+    let out = null;
+    try {
+      const r = await (await fetch(`https://api.microlink.io/?url=${encodeURIComponent(url)}`)).json();
+      const d = r.data || {};
+      if (r.status === 'success' && (d.title || d.description)) out = { title: d.title || '', text: d.description || '', img: d.image?.url || d.logo?.url || '', site: d.publisher || new URL(url).hostname.replace(/^www\./, '') };
+    } catch {}
+    cache.set(url, out); return out;
+  };
   let cur: HTMLElement | null = null, hideT = 0;
   const place2 = (a: HTMLElement) => { const r = a.getBoundingClientRect(), w = Math.min(320, innerWidth - 24); card.style.width = w + 'px';
     const left = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 12)); const below = r.bottom + 10 + card.offsetHeight < innerHeight;
@@ -111,6 +124,14 @@ lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(at + 1)
   const esc = (t: string) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' } as any)[c]);
   const show = async (a: HTMLElement) => {
     clearTimeout(hideT); cur = a; const term = a.dataset.term!, g = a.getAttribute('href')!;
+    if (a.dataset.link) {
+      const host = new URL(g).hostname.replace(/^www\./, '');
+      card.innerHTML = `<b>${esc(term)}</b><span class="pk-load">Loading preview…</span>`; card.hidden = false; place2(a);
+      const d = await lookLink(g); if (cur !== a) return;
+      const txt = d?.text ? (d.text.length > 260 ? d.text.slice(0, 257).replace(/\s+\S*$/, '') + '…' : d.text) : '';
+      card.innerHTML = `${d?.img ? `<img src="${esc(d.img)}" alt="">` : ''}<b>${esc(d?.title || term)}</b>${txt ? `<p>${esc(txt)}</p>` : ''}<span class="pk-src">${esc(d?.site || host)} · <a href="${esc(g)}" target="_blank" rel="noopener">Open link</a></span>`;
+      place2(a); return;
+    }
     card.innerHTML = `<b>${esc(term)}</b><span class="pk-load">Looking it up…</span>`; card.hidden = false; place2(a);
     const d = await look(term); if (cur !== a) return;
     card.innerHTML = d ? `${d.img ? `<img src="${esc(d.img)}" alt="">` : ''}<b>${esc(d.title)}</b><p>${esc(d.text.length > 260 ? d.text.slice(0, 257).replace(/\s+\S*$/, '') + '…' : d.text)}</p><span class="pk-src">Summary from <a href="${esc(d.url)}" target="_blank" rel="noopener">Wikipedia</a> · <a href="${esc(g)}" target="_blank" rel="noopener">Search Google</a></span>`
@@ -129,6 +150,13 @@ lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(at + 1)
     const a = document.createElement('a'); a.className = 'term'; a.dataset.term = term;
     a.href = `https://www.google.com/search?q=${encodeURIComponent(place ? `${term} ${place}` : term)}`; a.target = '_blank'; a.rel = 'noopener';
     el.replaceWith(a); a.append(el);
+    a.addEventListener('mouseenter', () => { if (!touch) show(a); }); a.addEventListener('mouseleave', () => { if (!touch) hide(); });
+    a.addEventListener('focus', () => show(a)); a.addEventListener('blur', hide);
+    a.addEventListener('click', (e) => { if (touch && cur !== a) { e.preventDefault(); show(a); } });
+  });
+  links.forEach((a) => {
+    a.classList.add('term'); a.dataset.link = '1'; a.dataset.term = (a.textContent || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+    a.target = '_blank'; a.rel = 'noopener';
     a.addEventListener('mouseenter', () => { if (!touch) show(a); }); a.addEventListener('mouseleave', () => { if (!touch) hide(); });
     a.addEventListener('focus', () => show(a)); a.addEventListener('blur', hide);
     a.addEventListener('click', (e) => { if (touch && cur !== a) { e.preventDefault(); show(a); } });
