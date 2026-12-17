@@ -14,7 +14,7 @@ Use [Pages CMS](https://app.pagescms.org): sign in with GitHub, open this reposi
 The enquiry and guest-submission forms post to [Formspree](https://formspree.io). Create two forms there and paste their endpoints into `SITE.forms` in `src/lib.ts`. Until then the forms say they are not connected yet.
 
 ## Hosting
-GitHub Pages, built by `.github/workflows/deploy.yml` on every push to `main`. Live at https://kodihusbands.github.io/the-chattel-studio/.
+GitHub Pages, built by `.github/workflows/deploy.yml` on every push to `main`. Live at https://thechattelstudio.github.io/thechattel/.
 
 ## Run locally
     npm install

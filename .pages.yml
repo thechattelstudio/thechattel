@@ -1,7 +1,7 @@
 # Pages CMS (https://app.pagescms.org): sign in with GitHub, pick this repository, and edit content without code.
 media:
   input: public/images/uploads
-  output: /the-chattel-studio/images/uploads  # change to /images/uploads when a custom domain is connected
+  output: /thechattel/images/uploads  # change to /images/uploads when a custom domain is connected
 content:
   - name: journal
     label: Journal
