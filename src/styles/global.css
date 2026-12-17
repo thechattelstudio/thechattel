@@ -73,3 +73,16 @@ footer a{color:var(--ink)}
 .prose figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 .prose h3{font-size:30px;margin-top:1.4em}.prose h4{font:500 17px Jost;color:var(--ink);margin:1.6em 0 .4em}
 .prose ul,.prose ol{padding-left:1.2em;max-width:66ch}.prose li{margin:0 0 8px}
+/* journal articles: centred and wide; text column ~760px, photos up to the full article width */
+.essay{max-width:1160px;margin:0 auto}
+.essay>*{max-width:860px;margin-left:auto;margin-right:auto}
+.essay>h1{max-width:1000px;text-align:center;font-size:clamp(42px,5.6vw,76px)}
+.essay>p.meta{text-align:center}
+.essay>p:nth-of-type(2){text-align:center;font-size:21px!important;max-width:860px}
+.essay>figure,.essay>img{max-width:100%;width:100%}
+.essay>figure img,.essay>img{width:100%;border-radius:4px}
+.essay>figure figcaption{text-align:center}
+.essay p{font-size:18px;line-height:1.7}
+.essay>h2,.essay>h3,.essay>h4,.essay>ul,.essay>ol,.essay>p{margin-left:auto;margin-right:auto}
+.essay>ul,.essay>ol{padding-left:1.2em;box-sizing:border-box}
+header.solid,body:not(.home) header{background:#F8F5EF}
