@@ -19,4 +19,19 @@ const { Content } = await render(entry);
   {entry.data.originalUrl && <p class="note" style="margin-top:32px">Originally published on <a href={entry.data.originalUrl} rel="noopener">Medium</a>.</p>}
   <p style="margin-top:40px"><a class="btn" href={u("/contact/")}>Talk to us about your project</a></p>
 </article></div></section>
+<dialog class="lb" id="lb" aria-label="Photo viewer"><button class="x" type="button" aria-label="Close">×</button><button class="pv" type="button" aria-label="Previous photo">‹</button><img alt="" /><p></p><button class="nx" type="button" aria-label="Next photo">›</button></dialog>
+<script>
+const figs = [...document.querySelectorAll<HTMLElement>('.essay > figure:not(:first-of-type)')];
+const lb = document.getElementById('lb') as HTMLDialogElement, big = lb.querySelector('img')!, cap = lb.querySelector('p')!;
+let at = 0;
+const show = (i: number) => { at = (i + figs.length) % figs.length; const im = figs[at].querySelector('img')!; big.src = im.src; big.alt = im.alt;
+  cap.textContent = figs[at].querySelector('figcaption')?.textContent ?? ''; lb.querySelector<HTMLElement>('.pv')!.hidden = lb.querySelector<HTMLElement>('.nx')!.hidden = figs.length < 2; };
+figs.forEach((f, i) => { const im = f.querySelector('img'); if (!im) return; im.tabIndex = 0; im.setAttribute('role', 'button'); im.setAttribute('aria-label', 'View larger');
+  const open = () => { show(i); lb.showModal(); }; im.addEventListener('click', open); im.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } }); });
+lb.querySelector('.x')!.addEventListener('click', () => lb.close());
+lb.querySelector('.pv')!.addEventListener('click', (e) => { e.stopPropagation(); show(at - 1); });
+lb.querySelector('.nx')!.addEventListener('click', (e) => { e.stopPropagation(); show(at + 1); });
+lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
+</script>
 </Base>

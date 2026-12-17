@@ -86,3 +86,17 @@ footer a{color:var(--ink)}
 .essay>h2,.essay>h3,.essay>h4,.essay>ul,.essay>ol,.essay>p{margin-left:auto;margin-right:auto}
 .essay>ul,.essay>ol{padding-left:1.2em;box-sizing:border-box}
 header.solid,body:not(.home) header{background:#F8F5EF}
+/* essay images: first photo full-bleed, the rest smaller and clickable */
+.essay>figure:first-of-type{max-width:none;width:100vw;margin-left:calc(50% - 50vw);margin-right:0}
+.essay>figure:first-of-type img{border-radius:0;max-height:82vh;object-fit:cover}
+.essay>figure:first-of-type figcaption{padding:0 16px}
+.essay>figure:not(:first-of-type){max-width:560px}
+.essay>figure:not(:first-of-type) img{cursor:zoom-in;transition:opacity .2s}
+.essay>figure:not(:first-of-type) img:hover{opacity:.88}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(30,22,17,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 16px 24px;border:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;color:#F3EEE6}
+.lb::backdrop{background:rgba(30,22,17,.94)}
+.lb img{max-width:min(1400px,100%);max-height:calc(100vh - 140px);object-fit:contain;border-radius:2px}
+.lb p{margin:14px 0 0;font-size:14px;color:#C9B8A4;text-align:center;max-width:70ch}
+.lb button{position:absolute;background:none;border:0;color:#F3EEE6;font:300 32px Jost;min-width:48px;min-height:48px;cursor:pointer}
+.lb .x{top:8px;right:12px}.lb .pv{left:8px;top:50%;transform:translateY(-50%)}.lb .nx{right:8px;top:50%;transform:translateY(-50%)}
+.lb:not([open]){display:none}
