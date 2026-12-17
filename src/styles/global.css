@@ -116,3 +116,7 @@ a.term:hover{color:var(--clay)}
 .peek b{display:block;font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:600;color:var(--ink);line-height:1.15;margin-bottom:4px}
 .peek p{margin:0 0 8px;font-size:14px}
 .peek .pk-src,.peek .pk-load{font-size:12.5px;color:var(--muted)}
+
+/* reading progress */
+.readbar{position:fixed;left:0;right:0;top:76px;height:3px;z-index:6;background:rgba(160,86,59,.12);pointer-events:none}
+.readbar i{display:block;height:100%;background:var(--clay,#A0563B);transform-origin:left;transform:scaleX(0);transition:transform .08s linear}

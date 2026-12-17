@@ -10,6 +10,7 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 <Base title={entry.data.title} description={entry.data.description}>
+<div class="readbar" aria-hidden="true"><i></i></div>
 <section><div class="wrap"><article class="prose essay" data-place={entry.data.place ?? ''}>
   <p class="meta"><a href={u("/journal/")}>Journal</a> · {entry.data.series} · {fmt(entry.data.date)}</p>
   <h1>{entry.data.title}</h1>
@@ -21,6 +22,19 @@ const { Content } = await render(entry);
 </article></div></section>
 <dialog class="lb" id="lb" aria-label="Photo viewer"><button class="x" type="button" aria-label="Close">×</button><button class="pv" type="button" aria-label="Previous photo">‹</button><img alt="" /><p></p><button class="nx" type="button" aria-label="Next photo">›</button></dialog>
 <script>
+// reading progress bar, sitting just under the header
+{
+  const bar = document.querySelector<HTMLElement>('.readbar')!, fill = bar.querySelector<HTMLElement>('i')!;
+  const art = document.querySelector<HTMLElement>('article.essay')!, head = document.querySelector('header');
+  const upd = () => {
+    bar.style.top = (head ? head.getBoundingClientRect().bottom : 0) + 'px';
+    const r = art.getBoundingClientRect(), total = r.height - innerHeight * 0.6;
+    const p = Math.min(1, Math.max(0, -r.top / (total > 0 ? total : 1)));
+    fill.style.transform = `scaleX(${p})`;
+  };
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+}
+
 const essay = document.querySelector('.essay')!;
 const firstFig = essay.querySelector(':scope > figure');
 // put photos that sit next to each other in the text into one row
