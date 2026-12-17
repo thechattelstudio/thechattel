@@ -100,3 +100,10 @@ header.solid,body:not(.home) header{background:#F8F5EF}
 .lb button{position:absolute;background:none;border:0;color:#F3EEE6;font:300 32px Jost;min-width:48px;min-height:48px;cursor:pointer}
 .lb .x{top:8px;right:12px}.lb .pv{left:8px;top:50%;transform:translateY(-50%)}.lb .nx{right:8px;top:50%;transform:translateY(-50%)}
 .lb:not([open]){display:none}
+.essay>figure{margin:2.2em auto}
+.essay>figure:not(:first-of-type){text-align:center}
+.fig-row{display:grid;gap:14px;max-width:960px!important;margin:2.2em auto;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));align-items:start}
+.fig-row figure{margin:0;max-width:none}
+.fig-row img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;cursor:zoom-in}
+.fig-row figcaption{text-align:center}
+@media(max-width:600px){.fig-row{grid-template-columns:1fr}.fig-row img{aspect-ratio:auto}}
