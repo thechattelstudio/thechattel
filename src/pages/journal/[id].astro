@@ -27,6 +27,35 @@ const firstFig = essay.querySelector(':scope > figure');
 let run: Element[] = [];
 const flush = () => { if (run.length > 1) { const row = document.createElement('div'); row.className = 'fig-row'; row.style.setProperty('--n', String(Math.min(run.length, 3))); run[0].before(row); run.forEach((f) => row.append(f)); } run = []; };
 [...essay.children].forEach((el) => { if (el.tagName === 'FIGURE' && el !== firstFig) run.push(el); else flush(); }); flush();
+// a shared "Left: …; Right: …" caption is split so each photo gets its own caption
+const LABEL = /^\s*(left|right|middle|centre|center|top|bottom)\s*:?\s*$/i;
+essay.querySelectorAll('.fig-row').forEach((row) => {
+  const rowFigs = [...row.querySelectorAll(':scope > figure')];
+  rowFigs.forEach((owner) => {
+    const cap = owner.querySelector('figcaption');
+    if (!cap) return;
+    const labels = [...cap.querySelectorAll('strong, b')].filter((b) => LABEL.test(b.textContent || ''));
+    if (labels.length < 2) return;
+    const parts: DocumentFragment[] = [];
+    let curFrag: DocumentFragment | null = null;
+    [...cap.childNodes].forEach((n) => {
+      if (labels.includes(n as Element)) { curFrag = document.createDocumentFragment(); parts.push(curFrag); return; }
+      if (curFrag) curFrag.append(n);
+    });
+    const targets = rowFigs.filter((f) => f === owner || !(f.querySelector('figcaption')?.textContent || '').trim());
+    const use = targets.slice(-parts.length);
+    if (use.length !== parts.length) return;
+    use.forEach((f, i) => {
+      const c = f.querySelector('figcaption') || f.appendChild(document.createElement('figcaption'));
+      c.textContent = ''; c.append(parts[i]);
+      const tidy = (node: Node | null, re: RegExp) => { while (node && node.nodeType === 3 && !(node.textContent || '').replace(re, '').trim()) { const nx = node; node = re.source.startsWith('^') ? node.nextSibling : node.previousSibling; nx.remove(); } if (node && node.nodeType === 3) node.textContent = (node.textContent || '').replace(re, ''); };
+      tidy(c.firstChild, /^[\s:]+/); tidy(c.lastChild, /[\s;,]+$/);
+      // a link holding only ";" is left over from the source; drop it
+      c.querySelectorAll('a').forEach((a) => { if (!(a.textContent || '').replace(/[\s;,.]/g, '')) a.remove(); });
+      tidy(c.lastChild, /[\s;,]+$/);
+    });
+  });
+});
 const figs = [...essay.querySelectorAll<HTMLElement>('figure')].filter((f) => f !== firstFig);
 const lb = document.getElementById('lb') as HTMLDialogElement, big = lb.querySelector('img')!, cap = lb.querySelector('p')!;
 let at = 0;
