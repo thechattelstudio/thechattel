@@ -4,9 +4,12 @@ import Base from '../layouts/Base.astro';
 import { COLS, GLYPHS, fmt } from '../lib';
 import { PHASES } from '../phases';
 import { getCollection } from 'astro:content';
-const posts = (await getCollection('journal', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 4);
+const allPosts = (await getCollection('journal', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const featured = allPosts.find((p) => p.data.featured);
+const posts = allPosts.filter((p) => p !== featured).slice(0, 4);
 const hl = (await getCollection('highlights')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 4);
 const STATEMENT = 'We design homes and spaces for the way people live in the Caribbean. For the breeze before the air-con. For verandahs that work as rooms. For buildings that sit lightly on the land.';
+import FeaturedPost from '../components/FeaturedPost.astro';
 ---
 <Base home>
 <!-- 1. Opening -->
@@ -62,6 +65,7 @@ const STATEMENT = 'We design homes and spaces for the way people live in the Car
 <!-- 5. Journal -->
 <section class="wrap list-sec">
   <div class="sec-head reveal"><h2>Journal</h2><a class="go" href={u("/journal/")}>All posts</a></div>
+  {featured && <FeaturedPost entry={featured} />}
   <ul class="rows">{posts.map((p) => <li class="reveal"><a href={u(`/journal/${p.id}/`)}><span class="meta">{p.data.series}</span><span class="rt">{p.data.title}</span><span class="arrow" aria-hidden="true">→</span></a></li>)}</ul>
 </section>
 

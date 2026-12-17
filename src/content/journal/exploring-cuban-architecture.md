@@ -5,6 +5,7 @@ series: "Essays"
 date: 2024-08-01
 cover: "/images/journal/exploring-cuban-architecture/BXsfCuGF3VQxutryi3rS0w.jpeg"
 place: "Cuba"
+featured: true
 originalUrl: "https://medium.com/@TheChattelStudio/exploring-cuban-architecture-3ccc64ef741a"
 ---
 

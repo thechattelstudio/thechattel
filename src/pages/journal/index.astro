@@ -1,14 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
+import FeaturedPost from '../../components/FeaturedPost.astro';
 import { getCollection } from 'astro:content';
 const posts = (await getCollection('journal', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const featured = posts.find((p) => p.data.featured);
 const series = ['All', ...new Set(posts.map((p) => p.data.series))];
 ---
 <Base title="Journal" description="Field notes, studio news and guides to working with an architect in Barbados.">
 <section><div class="wrap">
   <h1>Journal</h1>
   <p>Field notes, studio news and guides to working with an architect in Barbados.</p>
+  {featured && <FeaturedPost entry={featured} />}
   <div class="chips" id="chips" role="group" aria-label="Filter by series">{series.map((n) => <button aria-pressed={n === 'All' ? 'true' : 'false'} data-f={n}>{n}</button>)}</div>
   <div class="grid" id="grid">{posts.map((p, i) => <PostCard entry={p} i={i} />)}</div>
 </div></section>

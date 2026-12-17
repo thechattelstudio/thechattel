@@ -16,6 +16,7 @@ content:
       - { name: date, label: Date, type: date, required: true }
       - { name: cover, label: Cover image, type: image }
       - { name: place, label: Place the essay is about (helps bold-term previews), type: string }
+      - { name: featured, label: Featured (shown large at the top of the Journal and on the home page), type: boolean, default: false }
       - { name: previews, label: Popup notes (bold = bold names, links = the article's own links, none = off), type: select, options: { values: [bold, links, none] }, default: bold }
       - { name: originalUrl, label: Originally published at (optional link), type: string }
       - { name: draft, label: Draft (hide from site), type: boolean, default: false }

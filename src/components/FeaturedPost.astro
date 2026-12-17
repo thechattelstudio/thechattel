@@ -1,0 +1,14 @@
+---
+import { u, fmt } from '../lib';
+const { entry } = Astro.props;
+---
+<a class="featured reveal" href={u(`/journal/${entry.id}/`)}>
+  {entry.data.cover && <div class="f-img"><img src={u(entry.data.cover)} alt="" loading="lazy" /></div>}
+  <div class="f-txt">
+    <span class="f-tag">Featured {entry.data.series === 'Essays' ? 'essay' : 'post'}</span>
+    <h3>{entry.data.title}</h3>
+    <p>{entry.data.description}</p>
+    <span class="f-meta">{fmt(entry.data.date)}</span>
+    <span class="f-go">Read the essay <span aria-hidden="true">→</span></span>
+  </div>
+</a>
