@@ -4,6 +4,7 @@ description: "The proposed hotel development in Holetown, Barbados has sparked p
 series: "Essays"
 date: 2025-03-01
 cover: "/images/journal/preserving-holetown/I3Hhy4_LMnOVuZSnf1Yvgw.jpeg"
+place: "Barbados"
 originalUrl: "https://medium.com/@TheChattelStudio/preserving-holetown-why-adaptive-reuse-is-the-right-path-forward-3a022f32a64d"
 ---
 

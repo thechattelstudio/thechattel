@@ -13,6 +13,8 @@ const journal = defineCollection({
     date: z.coerce.date(),
     cover: z.string().optional(),
     originalUrl: z.string().optional(),
+    // Place the essay is about, added to lookups so names resolve to the right thing (e.g. 'Havana, Cuba').
+    place: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });
