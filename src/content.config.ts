@@ -9,9 +9,10 @@ const journal = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    series: z.enum(['Field notes', 'The journey', 'Principles', 'Studio news']),
+    series: z.enum(['Field notes', 'The journey', 'Principles', 'Essays', 'Studio news']),
     date: z.coerce.date(),
     cover: z.string().optional(),
+    originalUrl: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });

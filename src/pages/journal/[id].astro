@@ -14,8 +14,9 @@ const { Content } = await render(entry);
   <p class="meta"><a href={u("/journal/")}>Journal</a> · {entry.data.series} · {fmt(entry.data.date)}</p>
   <h1>{entry.data.title}</h1>
   <p style="font-size:20px">{entry.data.description}</p>
-  {entry.data.cover && <img src={u(entry.data.cover)} alt="" />}
+  {entry.data.cover && !entry.data.originalUrl && <img src={u(entry.data.cover)} alt="" />}
   <Content />
+  {entry.data.originalUrl && <p class="note" style="margin-top:32px">Originally published on <a href={entry.data.originalUrl} rel="noopener">Medium</a>.</p>}
   <p style="margin-top:40px"><a class="btn" href={u("/contact/")}>Talk to us about your project</a></p>
 </article></div></section>
 </Base>
