@@ -106,8 +106,12 @@ lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(at + 1)
   const hide = () => { hideT = window.setTimeout(() => { card.hidden = true; cur = null; }, 180); };
   card.addEventListener('mouseenter', () => clearTimeout(hideT)); card.addEventListener('mouseleave', hide);
   const touch = matchMedia('(hover: none)').matches;
+  const seen = new Set<string>();
   terms.forEach((el) => {
     const term = (el.textContent || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim().replace(/[,.;]+$/, '');
+    // only the first mention of a name gets a popup; repeats stay plain bold
+    const key = term.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/theater\b/g, 'theatre');
+    if (seen.has(key)) return; seen.add(key);
     const a = document.createElement('a'); a.className = 'term'; a.dataset.term = term;
     a.href = `https://www.google.com/search?q=${encodeURIComponent(place ? `${term} ${place}` : term)}`; a.target = '_blank'; a.rel = 'noopener';
     el.replaceWith(a); a.append(el);
