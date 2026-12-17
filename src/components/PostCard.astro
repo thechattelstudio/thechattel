@@ -1,0 +1,11 @@
+---
+import { u } from '../lib';
+import { fmt } from '../lib';
+const { entry, i = 0 } = Astro.props;
+const bgs = ['#3B2A20', '#4F5C49', '#E3D5C3', '#A0563B'];
+---
+<a class="card" href={u(`/journal/${entry.id}/`)} data-s={entry.data.series}>
+  {entry.data.cover ? <img src={u(entry.data.cover)} alt="" loading="lazy" /> :
+   <div class="pic" style={`background:${bgs[i % 4]}`}><span style={`font-family:Marcellus;font-size:56px;color:${i % 4 == 2 ? '#A0563B' : '#F3EEE6'}`}>{entry.data.series[0]}</span></div>}
+  <div class="txt"><div class="meta">{entry.data.series} · {fmt(entry.data.date)}</div><h3>{entry.data.title}</h3><p style="margin:0">{entry.data.description}</p></div>
+</a>

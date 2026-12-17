@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { COLS } from '../../lib';
+import { getCollection } from 'astro:content';
+const work = (await getCollection('work', (w) => !w.data.draft)).sort((a, b) => (b.data.year ?? 0) - (a.data.year ?? 0));
+const anySample = work.some((w) => w.data.sample);
+---
+<Base title="Work" description="Projects by The Chattel Studio: new homes, renovations, commercial spaces and landscape in Barbados.">
+<section><div class="wrap">
+  <h1>Work</h1>
+  <p>Projects by collection. Each one tells the story from brief to build.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filter by collection">
+    {['All', ...COLS.map((c) => c.name)].map((n) => <button aria-pressed={n === 'All' ? 'true' : 'false'} data-f={n}>{n}</button>)}
+  </div>
+  <div class="grid" id="grid">{work.map((w) => <WorkCard entry={w} />)}</div>
+  {anySample && <p class="note" style="margin-top:24px">Sample projects shown for layout. Replace with real projects and photos before launch.</p>}
+</div></section>
+<script>
+const chips = document.getElementById('chips')!, cards = [...document.querySelectorAll<HTMLElement>('#grid .card')];
+const set = (f: string) => { chips.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === f))); cards.forEach((c) => c.classList.toggle('hidden', f !== 'All' && c.dataset.c !== f)); };
+chips.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest('button'); if (b) set(b.dataset.f!); });
+const q = new URLSearchParams(location.search).get('c'); if (q) set(q);
+</script>
+</Base>

@@ -1,0 +1,11 @@
+---
+import { u } from '../lib';
+import Glyph from './Glyph.astro';
+import { col } from '../lib';
+const { entry } = Astro.props;
+const c = col(entry.data.collection);
+---
+<a class="card" href={u(`/work/${entry.id}/`)} data-c={entry.data.collection}>
+  {entry.data.cover ? <img src={u(entry.data.cover)} alt="" loading="lazy" /> : <div class="pic" style={`background:${c.bg}`}><Glyph name={c.name} color={c.fg} /></div>}
+  <div class="txt"><div class="meta">{entry.data.collection} · {entry.data.location}</div><h3>{entry.data.title}</h3></div>
+</a>

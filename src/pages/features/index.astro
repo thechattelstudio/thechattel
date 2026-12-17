@@ -1,0 +1,22 @@
+---
+import { u } from '../../lib';
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+// Only features the creator has approved, with permission confirmed, are ever built.
+const features = (await getCollection('features', (f) => f.data.approvedByCreator && f.data.permissionConfirmed)).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="Guest features" description="Work by architects, builders, craftspeople and photographers we admire, shared with their permission.">
+<section><div class="wrap">
+  <h1>Guest features</h1>
+  <p>Work by people we admire, shared with their permission. Every feature carries the creator's name, links and photo credits, and comes down at any time if they ask.</p>
+  <div class="cols" style="margin:36px 0">
+    <div><h3>You submit</h3><p>Send a few images and a short description using the form.</p></div>
+    <div><h3>We agree it together</h3><p>We draft the feature and send it to you to approve before anything goes live.</p></div>
+    <div><h3>You stay in control</h3><p>Credit, links and image rights stay yours. Ask us to edit or remove it whenever you like.</p></div>
+  </div>
+  {features.length ? <div class="grid">{features.map((f) =>
+    <a class="card" href={u(`/features/${f.id}/`)}>{f.data.cover ? <img src={u(f.data.cover)} alt="" loading="lazy" /> : <div class="pic" style="background:#4F5C49"><span style="font-family:Marcellus;font-size:56px;color:#F3EEE6">{f.data.creator[0]}</span></div>}
+      <div class="txt"><div class="meta">{f.data.creator} · {f.data.role}</div><h3>{f.data.title}</h3><p style="margin:0">{f.data.summary}</p></div></a>)}</div>
+  : <div class="ok"><h3 style="margin:0 0 6px">First features coming soon</h3><p style="margin:0">Know someone whose work belongs here? <a href={u("/submit/")}>Send it in</a>.</p></div>}
+</div></section>
+</Base>

@@ -1,0 +1,5 @@
+---
+import { u } from '../lib';
+const { stroke = '#B5674A', label = 'The Chattel Studio, home' } = Astro.props;
+---
+<a class="mark" href={u("/")} aria-label={label}><svg viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true"><path d="M3 27 L118 4 L197 23" stroke={stroke} stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><b>THE CHATTEL</b><i>STUDIO</i></a>

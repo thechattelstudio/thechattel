@@ -1,0 +1,5 @@
+---
+import { GLYPHS } from '../lib';
+const { name, color } = Astro.props;
+---
+<svg viewBox="0 0 120 120" fill="none" stroke={color} stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" set:html={GLYPHS[name]} />

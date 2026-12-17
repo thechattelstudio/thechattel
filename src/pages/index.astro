@@ -1,0 +1,198 @@
+---
+import { u } from '../lib';
+import Base from '../layouts/Base.astro';
+import { COLS, GLYPHS, fmt } from '../lib';
+import { PHASES } from '../phases';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('journal', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 4);
+const hl = (await getCollection('highlights')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 4);
+const STATEMENT = 'We design homes and spaces for the way people live in the Caribbean. For the breeze before the air-con. For verandahs that work as rooms. For buildings that sit lightly on the land.';
+---
+<Base home>
+<!-- 1. Opening -->
+<section class="hero" id="hero">
+  <div class="hero-bg" data-par="0.35" aria-hidden="true">
+    <svg class="roofline" viewBox="0 0 1600 600" preserveAspectRatio="none"><path d="M-20 520 L940 130 L1620 430" /></svg>
+  </div>
+  <div class="hero-in" data-fade>
+    <h1 class="word"><span>THE CHATTEL</span><small>STUDIO</small></h1>
+    <p class="blurb">Architecture and spatial design, rooted in the Caribbean. New homes, renovations, commercial spaces and landscape, designed for breeze, light and the way you live.</p>
+  </div>
+  <a class="cue" href="#statement" aria-label="Scroll down"><span>Scroll</span><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M12 2 V36 M3 27 L12 36 L21 27" /></svg></a>
+</section>
+
+<!-- 2. Statement: words light up as you scroll -->
+<section class="statement" id="statement">
+  <div class="sticky"><div class="wrap"><p class="words" id="words">{STATEMENT.split(' ').map((w) => <span>{w} </span>)}</p></div></div>
+</section>
+
+<!-- 3. Collections: horizontal scroll -->
+<section class="hscroll" id="cols">
+  <div class="sticky">
+    <div class="wrap hs-head"><p class="kick">Four ways we work</p><h2>Each collection is named for a piece of Bajan building.</h2></div>
+    <div class="track" id="track">
+      {COLS.map((c, i) => (
+        <a class="panel" href={u(`/work/?c=${encodeURIComponent(c.name)}`)} style={`--bg:${c.bg};--fg:${c.fg};--ink2:${c.name === 'Coral Stone' ? '#3B2A20' : '#F3EEE6'}`}>
+          <span class="pn">0{i + 1}</span>
+          <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" set:html={GLYPHS[c.name]} />
+          <div><h3>{c.name}</h3><p class="sub">{c.sub}</p><p>{c.text}</p><span class="go">See the work</span></div>
+        </a>))}
+    </div>
+  </div>
+</section>
+
+<!-- 4. Process: sticky number, phases scroll past -->
+<section class="process wrap" id="process">
+  <div class="p-side"><div class="p-stick">
+    <p class="kick">How we work together</p>
+    <div class="p-num" id="pnum">1</div>
+    <p class="p-name" id="pname">{PHASES[0].name}</p>
+    <div class="p-bar"><i id="pbar"></i></div>
+    <a class="go" href={u("/process/")}>The full process</a>
+  </div></div>
+  <ol class="p-list">{PHASES.map((p, i) => (
+    <li class="phase" data-i={i}>
+      <span class="mnum">{i + 1}</span>
+      <h3>{p.name}</h3><p class="lead">{p.happens}</p>
+      <div class="cols2"><div><h4>What we need from you</h4><ul>{p.you.map((x) => <li>{x}</li>)}</ul></div><div><h4>What you receive</h4><ul>{p.get.map((x) => <li>{x}</li>)}</ul></div></div>
+      <p class="end">{p.end}</p>
+    </li>))}</ol>
+</section>
+
+<!-- 5. Journal -->
+<section class="wrap list-sec">
+  <div class="sec-head reveal"><h2>Journal</h2><a class="go" href={u("/journal/")}>All posts</a></div>
+  <ul class="rows">{posts.map((p) => <li class="reveal"><a href={u(`/journal/${p.id}/`)}><span class="meta">{p.data.series}</span><span class="rt">{p.data.title}</span><span class="arrow" aria-hidden="true">→</span></a></li>)}</ul>
+</section>
+
+<!-- 6. Highlights -->
+<section class="wrap list-sec">
+  <div class="sec-head reveal"><h2>Highlights</h2><a class="go" href={u("/highlights/")}>All highlights</a></div>
+  <ol class="timeline">{hl.map((h) => <li class="reveal"><span class="date">{h.data.dateLabel ?? fmt(h.data.date)}</span><h3>{h.data.title}</h3><p>{h.data.summary}</p></li>)}</ol>
+</section>
+
+<!-- 7. Guest features -->
+<section class="friends"><div class="wrap reveal">
+  <p class="kick">Guest features</p>
+  <h2>Friends of the studio</h2>
+  <p>Work by architects, builders, craftspeople and photographers we admire, shared with their permission and full credit. Nothing goes live until the creator approves it.</p>
+  <div class="row"><a class="btn" href={u("/submit/")}>Submit your work</a><a class="btn ghost" href={u("/features/")}>See guest features</a></div>
+</div></section>
+
+<!-- 8. Close -->
+<section class="close"><div class="wrap reveal">
+  <h2>Every project starts with a conversation.</h2>
+  <a class="btn" href={u("/contact/")}>Start a project</a>
+</div></section>
+
+<style>
+:global(.home header){margin-bottom:-76px}
+.go{font-weight:400;color:var(--ink);font-size:15px;text-decoration:none}.go::after{content:" →"}
+/* opening */
+.hero{position:relative;height:100svh;min-height:560px;display:grid;place-items:center;overflow:hidden;padding:0;
+  background:radial-gradient(120% 80% at 70% 20%,#F3E4D3 0%,transparent 60%),radial-gradient(90% 70% at 10% 90%,#E4E7DC 0%,transparent 60%),#F6F1E9}
+.hero-bg{position:absolute;inset:-10% 0 0;will-change:transform}
+.roofline{position:absolute;left:0;top:10%;width:100%;height:70%;overflow:visible}
+.roofline path{fill:none;stroke:#B5674A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 2.4s .2s cubic-bezier(.6,.1,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero-in{position:relative;text-align:center;padding:0 20px;will-change:transform,opacity}
+.word{margin:0;font-family:Marcellus,serif;font-weight:400;color:var(--ink);line-height:1;display:flex;flex-direction:column;align-items:center}
+.word span{font-size:clamp(44px,10vw,148px);letter-spacing:.08em;padding-left:.08em}
+.word small{font-size:clamp(13px,1.6vw,22px);letter-spacing:.9em;padding-left:.9em;margin-top:.8em;color:var(--muted)}
+.blurb{margin:clamp(24px,4vh,40px) auto 0;max-width:46ch;font-size:clamp(16px,1.6vw,19px)}
+.word,.blurb{animation:up 1.2s .5s cubic-bezier(.2,.7,.2,1) both}.blurb{animation-delay:.8s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:400;letter-spacing:.1em;padding:8px}
+.cue svg{width:18px;height:34px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+/* statement */
+.statement{height:220vh;padding:0}
+.sticky{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.words{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(32px,5.2vw,72px);line-height:1.12;color:var(--ink);max-width:22ch;margin:0}
+.words span{opacity:.14;transition:opacity .25s}
+.words span.on{opacity:1}
+/* collections */
+.hscroll{height:400vh;padding:0;background:var(--paper)}
+.hs-head{width:100%;margin-bottom:28px}.hs-head h2{max-width:22ch}
+.track{display:flex;gap:24px;padding:0 clamp(16px,4vw,40px);will-change:transform}
+.panel{flex:0 0 min(78vw,820px);height:min(56vh,520px);background:var(--bg);color:var(--ink2);text-decoration:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:32px;padding:clamp(24px,4vw,56px);position:relative}
+.panel svg{color:var(--fg);width:100%;max-width:260px;justify-self:center}
+.panel h3{color:var(--ink2);font-size:clamp(40px,5vw,72px);margin:0 0 6px}
+.panel .sub{font-weight:400;color:var(--fg);margin:0 0 14px}
+.panel p{margin:0 0 14px}.panel .go{color:var(--ink2)}
+.pn{position:absolute;top:22px;right:28px;font-family:Marcellus,serif;font-size:18px;opacity:.7}
+/* process */
+.process{display:grid;align-items:stretch;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,6vw,96px);padding-top:clamp(80px,12vw,160px)}
+.p-stick{position:sticky;top:calc(50vh - 170px)}
+.p-num{font-family:Marcellus,serif;font-size:clamp(120px,16vw,220px);line-height:.9;color:var(--clay)}
+.p-num,.p-name{transition:opacity .22s ease,transform .22s ease}
+.p-stick.swap .p-num,.p-stick.swap .p-name{opacity:0;transform:translateY(calc(var(--d,1) * -18px))}
+.p-name{font-family:"Cormorant Garamond",serif;font-size:clamp(28px,3vw,40px);color:var(--ink);margin:8px 0 22px}
+.p-bar{height:2px;background:var(--line);margin-bottom:24px;max-width:280px}.p-bar i{display:block;height:100%;width:16.6%;background:var(--clay);transition:width .4s}
+.p-list{list-style:none;margin:0;padding:0}
+.phase{min-height:72vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--line);padding:48px 0;opacity:.12;transform:translateY(16px);transition:opacity .45s ease .2s,transform .45s ease .2s}
+.phase.on{opacity:1;transform:none}
+.phase h3{font-size:clamp(34px,4vw,52px)}.lead{font-size:19px}
+.mnum{display:none;font-family:Marcellus,serif;font-size:48px;color:var(--clay)}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:12px 0}
+h4{font:400 15px Jost;color:var(--ink);margin:0 0 8px}.phase ul{margin:0;padding-left:1.1em}.phase li{margin:0 0 6px}
+.end{color:var(--clay);font-weight:400}
+/* lists */
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:12px}
+.rows{list-style:none;margin:0;padding:0}
+.rows a{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:24px;align-items:center;padding:26px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.rt{font-family:"Cormorant Garamond",serif;font-size:clamp(26px,3vw,40px);line-height:1.1;transition:transform .4s}
+.arrow{font-size:24px;color:var(--clay);transition:transform .4s}
+.rows a:hover .rt{transform:translateX(10px)}.rows a:hover .arrow{transform:translateX(6px)}
+.rows li:nth-child(2){transition-delay:.08s}.rows li:nth-child(3){transition-delay:.16s}.rows li:nth-child(4){transition-delay:.24s}
+.timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px;border-top:1px solid var(--line);padding-top:28px}
+.timeline .date{font-family:Marcellus,serif;font-size:22px;color:var(--clay)}.timeline h3{margin:10px 0 6px}
+.timeline li:nth-child(2){transition-delay:.1s}.timeline li:nth-child(3){transition-delay:.2s}
+.friends{background:#E4E7DC}.friends h2{max-width:18ch}
+.close{text-align:center;padding:clamp(80px,14vw,180px) 0}.close h2{font-size:clamp(36px,5.4vw,72px);max-width:18ch;margin:0 auto 32px}
+@media(max-width:800px){
+  .roofline{width:260%;left:-80%;top:22%;height:50%}
+  .hscroll{height:auto;padding:64px 0}.hscroll .sticky{position:static;height:auto}
+  .track{flex-direction:column;transform:none!important}.panel{flex:none;height:auto;grid-template-columns:1fr}.panel svg{max-width:120px;justify-self:start}
+  .process{grid-template-columns:1fr}.p-side{display:none}.phase{min-height:0;opacity:1;transform:none}.mnum{display:block}.cols2{grid-template-columns:1fr}
+  .rows a{grid-template-columns:minmax(0,1fr) auto}.rows .meta{grid-column:1/-1}
+  .statement{height:160vh}
+}
+@media(prefers-reduced-motion:reduce){
+  .roofline path{animation:none;stroke-dashoffset:0}.word,.blurb,.cue svg{animation:none}
+  .statement{height:auto;padding:96px 0}.statement .sticky{position:static;height:auto}.words span{opacity:1}
+  .hscroll{height:auto;padding:64px 0}.hscroll .sticky{position:static;height:auto}.track{overflow-x:auto;transform:none!important}
+  .phase{opacity:1;transform:none}
+}
+</style>
+<script>
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hero = document.getElementById('hero')!, bg = hero.querySelector<HTMLElement>('[data-par]')!, inner = hero.querySelector<HTMLElement>('[data-fade]')!;
+const words = [...document.querySelectorAll<HTMLElement>('#words span')], stmt = document.getElementById('statement')!;
+const cols = document.getElementById('cols')!, track = document.getElementById('track')!;
+const prog = (el: HTMLElement) => { const r = el.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); };
+let ticking = false;
+const frame = () => {
+  ticking = false; const y = scrollY, h = innerHeight;
+  if (y < h * 1.2) { bg.style.transform = `translateY(${y * 0.35}px)`; inner.style.transform = `translateY(${y * 0.18}px)`; inner.style.opacity = String(Math.max(0, 1 - y / (h * 0.7))); }
+  const ps = prog(stmt), n = Math.round(ps * 1.15 * words.length);
+  words.forEach((w, i) => w.classList.toggle('on', i < n));
+  if (innerWidth > 800) { const pc = prog(cols); track.style.transform = `translateX(${-pc * Math.max(0, track.scrollWidth - innerWidth)}px)`; }
+};
+if (!calm) { addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true }); addEventListener('resize', frame); frame(); }
+// process: one active phase drives both the sticky number and the text, scrolling down or up
+const phases = [...document.querySelectorAll<HTMLElement>('.phase')], num = document.getElementById('pnum')!, name = document.getElementById('pname')!, bar = document.getElementById('pbar')!;
+const numBox = num.parentElement!; let cur = -1, swapT = 0;
+const setPhase = (i: number) => {
+  if (i === cur) return; const dir = i > cur ? 1 : -1; cur = i;
+  phases.forEach((p, j) => p.classList.toggle('on', j === i));
+  bar.style.width = `${((i + 1) / phases.length) * 100}%`;
+  if (calm) { num.textContent = String(i + 1); name.textContent = phases[i].querySelector('h3')!.textContent; return; }
+  numBox.style.setProperty('--d', String(dir)); numBox.classList.add('swap');
+  clearTimeout(swapT); swapT = window.setTimeout(() => { num.textContent = String(i + 1); name.textContent = phases[i].querySelector('h3')!.textContent; numBox.classList.remove('swap'); }, 220);
+};
+const pickPhase = () => { const line = innerHeight * 0.5; let i = 0;
+  phases.forEach((p, j) => { const r = p.getBoundingClientRect(); if (r.top <= line) i = j; }); setPhase(i); };
+addEventListener('scroll', () => requestAnimationFrame(pickPhase), { passive: true }); addEventListener('resize', pickPhase); pickPhase();
+</script>
+</Base>

@@ -1,0 +1,22 @@
+---
+import { u } from '../../lib';
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  return (await getCollection('features', (f) => f.data.approvedByCreator && f.data.permissionConfirmed)).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={`${d.title} by ${d.creator}`} description={d.summary}>
+<section><div class="wrap"><article class="prose">
+  <p class="meta"><a href={u("/features/")}>Guest features</a> · {d.role}</p>
+  <h1>{d.title}</h1>
+  <p style="font-size:20px">{d.summary}</p>
+  <div class="ok"><p style="margin:0">Work by <strong>{d.creator}</strong>{d.creatorLink && <> · <a href={d.creatorLink} rel="noopener">See more of their work</a></>}<br />Photos: {d.photoCredit}. Shared with permission.</p></div>
+  {d.cover && <img src={u(d.cover)} alt="" />}
+  <Content />
+  {d.gallery.map((g) => <img src={u(g)} alt="" loading="lazy" />)}
+</article></div></section>
+</Base>

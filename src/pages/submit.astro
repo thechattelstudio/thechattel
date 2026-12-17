@@ -1,0 +1,28 @@
+---
+import { u } from '../lib';
+import Base from '../layouts/Base.astro';
+import FormScript from '../components/FormScript.astro';
+import { SITE } from '../lib';
+---
+<Base title="Submit your work" description="Architects, builders, craftspeople, landscapers and photographers: submit your work to be featured by The Chattel Studio.">
+<section><div class="wrap">
+  <h1>Submit your work</h1>
+  <p>Architects, builders, craftspeople, landscapers and photographers are all welcome. Nothing is published until you've approved the feature.</p>
+  <form method="POST" data-endpoint={SITE.forms.submission} data-thanks={u("/thanks/?f=submission")}>
+    <input type="hidden" name="_subject" value="New guest feature submission · The Chattel Studio" />
+    <p class="hidden"><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off" /></label></p>
+    <label>Your name<input name="name" required autocomplete="name" /></label>
+    <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+    <label>Website or Instagram<input name="link" /></label>
+    <label>What you do<select name="role"><option>Architect or designer</option><option>Builder or contractor</option><option>Craftsperson or maker</option><option>Landscape</option><option>Photographer</option><option>Other</option></select></label>
+    <label>Project name and location<input name="project" /></label>
+    <label>Tell us about it<textarea name="description"></textarea></label>
+    <label>Photo credit (who took the photos)<input name="photo_credit" /></label>
+    <label>Link to your photos (Google Drive, Dropbox, WeTransfer or similar)<input name="photos_link" type="url" required placeholder="https://" /></label>
+    <label class="check"><input type="checkbox" name="permission" value="yes" required /><span>I own these images or have permission to share them, and I agree to The Chattel Studio featuring this work with credit. I can ask for it to be changed or removed at any time.</span></label>
+    <div><button class="btn" type="submit">Send submission</button></div>
+    <p class="form-status ok" role="status" hidden></p>
+  </form>
+</div></section>
+<FormScript />
+</Base>

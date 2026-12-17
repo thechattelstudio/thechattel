@@ -1,0 +1,14 @@
+---
+import { u } from '../lib';
+import Base from '../layouts/Base.astro';
+---
+<Base title="Thank you">
+<section><div class="wrap"><div class="ok" style="max-width:640px">
+  <h1 style="font-size:40px">Thank you</h1>
+  <p id="msg">We've got your message and will reply soon.</p>
+  <a class="btn" href={u("/")}>Back to the studio</a>
+</div></div></section>
+<script>
+if (new URLSearchParams(location.search).get('f') === 'submission') document.getElementById('msg')!.textContent = "We've got your submission. We'll draft a feature and send it to you to approve before anything goes live.";
+</script>
+</Base>

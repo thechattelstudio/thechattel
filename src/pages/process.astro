@@ -1,0 +1,35 @@
+---
+import { u } from '../lib';
+import Base from '../layouts/Base.astro';
+import { PHASES } from '../phases';
+---
+<Base title="How we work" description="The six phases of a project with The Chattel Studio, from first call to handover: what happens, what we need from you and what you receive.">
+<section><div class="wrap">
+  <h1>How we work</h1>
+  <p style="font-size:19px">Six phases, the same for every project. You always know where you are, what we need from you and what comes next.</p>
+  <nav class="jump" aria-label="Phases">{PHASES.map((p, i) => <a href={`#phase-${i + 1}`}><b>{i + 1}</b> {p.name}</a>)}</nav>
+  <div class="list">{PHASES.map((p, i) => (
+    <article id={`phase-${i + 1}`} class="phase reveal">
+      <div class="num">{i + 1}</div>
+      <div><h2>{p.name}</h2><p>{p.happens}</p><p class="end">{p.end}</p></div>
+      <div><h4>What we need from you</h4><ul>{p.you.map((x) => <li>{x}</li>)}</ul></div>
+      <div><h4>What you receive</h4><ul>{p.get.map((x) => <li>{x}</li>)}</ul></div>
+    </article>))}</div>
+  <div class="ok" style="margin-top:32px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+    <p style="margin:0;font-size:19px">Ready to start with a conversation?</p><a class="btn" href={u("/contact/")}>Start a project</a>
+  </div>
+</div></section>
+<style>
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0;position:static}
+.jump a{padding:10px 16px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}
+.jump b{font-family:Marcellus;font-weight:400;color:var(--clay)}
+.list{display:grid;gap:0}
+.phase{display:grid;grid-template-columns:64px minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:24px;padding:36px 0;max-width:none;border-top:1px solid var(--line)}
+.num{font-family:Marcellus,serif;font-size:56px;line-height:1;color:var(--clay)}
+.phase h2{font-size:34px}.phase p{margin:0 0 .8em}
+.end{color:var(--clay);font-weight:400}
+h4{font:400 15px Jost;color:var(--ink);margin:6px 0 8px}
+ul{margin:0;padding-left:1.1em}li{margin:0 0 6px}
+@media(max-width:900px){.phase{grid-template-columns:1fr;gap:10px}.num{font-size:40px}}
+</style>
+</Base>

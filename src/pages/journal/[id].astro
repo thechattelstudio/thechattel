@@ -1,0 +1,21 @@
+---
+import { u } from '../../lib';
+import Base from '../../layouts/Base.astro';
+import { fmt } from '../../lib';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  return (await getCollection('journal', (p) => !p.data.draft)).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Base title={entry.data.title} description={entry.data.description}>
+<section><div class="wrap"><article class="prose">
+  <p class="meta"><a href={u("/journal/")}>Journal</a> · {entry.data.series} · {fmt(entry.data.date)}</p>
+  <h1>{entry.data.title}</h1>
+  <p style="font-size:20px">{entry.data.description}</p>
+  {entry.data.cover && <img src={u(entry.data.cover)} alt="" />}
+  <Content />
+  <p style="margin-top:40px"><a class="btn" href={u("/contact/")}>Talk to us about your project</a></p>
+</article></div></section>
+</Base>

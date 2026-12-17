@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const hl = (await getCollection('highlights')).sort((a, b) => +b.data.date - +a.data.date);
+const label = (h: any) => h.data.dateLabel ?? h.data.date.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title="Highlights" description="Milestones, launches, awards, press and moments worth marking at The Chattel Studio.">
+<section><div class="wrap">
+  <h1>Highlights</h1>
+  <p>Milestones, launches, awards, press and moments worth marking.</p>
+  <div style="margin-top:28px">{hl.map((h) =>
+    <div class="cols" style="padding:24px 0;border-top:1px solid var(--line);grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">
+      <div class="meta">{label(h)}</div>
+      <div style="grid-column:span 2"><h3>{h.data.title}</h3><p style="margin:0">{h.data.summary}</p>{h.data.link && <p style="margin-top:8px"><a href={h.data.link}>Read more</a></p>}</div>
+    </div>)}</div>
+</div></section>
+</Base>
