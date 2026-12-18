@@ -34,7 +34,22 @@ const full = title ? `${title} · The Chattel Studio` : 'The Chattel Studio · A
   <div><Mark /><p style="margin:16px 0 0">The Chattel by Optima Consultants · Barbados</p></div>
   <div class="row"><a href={u("/studio/")}>Studio</a><a href={u("/journal/")}>Journal</a><a href={u("/features/")}>Guest features</a><a href={u("/submit/")}>Submit work</a><a href={u("/contact/")}>Contact</a><a href={SITE.instagram} rel="noopener">Instagram</a><a href={u("/rss.xml")}>RSS</a></div>
 </div></footer>
+<div class="cursor" aria-hidden="true"></div>
 <script>
+// circle cursor (mouse and trackpad only); grows over links and buttons
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const c = document.querySelector<HTMLElement>('.cursor')!;
+  document.documentElement.classList.add('has-cursor');
+  let x = -100, y = -100, cx = x, cy = y;
+  addEventListener('mousemove', (e) => { x = e.clientX; y = e.clientY; c.classList.add('on'); const t = e.target as Element;
+    c.classList.toggle('big', !!t.closest?.('a, button, [role="button"], input, select, textarea, label, .term')); }, { passive: true });
+  document.addEventListener('mouseleave', () => c.classList.remove('on'));
+  addEventListener('mousedown', () => c.classList.add('down')); addEventListener('mouseup', () => c.classList.remove('down'));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tick = () => { cx += (x - cx) * (reduce ? 1 : 0.35); cy += (y - cy) * (reduce ? 1 : 0.35); c.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(tick); };
+  tick();
+}
+
 const m = document.getElementById('menu'), n = document.getElementById('nav');
 const hd = document.querySelector('header')!; const onS = () => hd.classList.toggle('solid', scrollY > 40); addEventListener('scroll', onS, { passive: true }); onS();
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
